@@ -49,6 +49,7 @@ model ReceiptDraft {
   semester           String
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
+  invoiceShares      InvoiceShare[]
 }
 
 model ReceiptPerkaraOption {
@@ -128,4 +129,15 @@ model FinanceAudit {
   actorId   String
   operation String
   createdAt DateTime @default(now())
+}
+
+model InvoiceShare {
+  orderId   String   @id
+  receiptId String
+  receipt   ReceiptDraft @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  pdf       Bytes
+  createdAt DateTime @default(now())
+
+  @@index([receiptId])
 }

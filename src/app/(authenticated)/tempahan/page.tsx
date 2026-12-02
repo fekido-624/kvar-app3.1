@@ -1,5 +1,6 @@
 "use client";
 import { TempahanEditDialog } from '@/components/tempahan-edit-dialog';
+import Link from 'next/link';
 import { SearchInput } from '@/components/search-input';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -1908,7 +1909,9 @@ export default function TempahanPage() {
                           <TableCell className="text-right whitespace-nowrap">
                             {toCurrency(item.kuantiti * item.hargaSeunit + item.hargaPostage)}
                           </TableCell>
-                          <TableCell>{item.status === 'active' ? <Button variant="outline" size="sm" onClick={() => setEditDraft(item)} aria-label={`Edit draf ${item.noResit}`}><Pencil className="mr-1 h-4 w-4" />Edit</Button> : <span className="text-xs text-muted-foreground">Pulihkan untuk edit</span>}</TableCell>
+                          <TableCell><div className="flex flex-wrap items-center gap-2">
+                            <Button asChild variant="outline" size="sm"><Link href={`/tempahan/${encodeURIComponent(item.id)}/invois`}>Buka Invois</Link></Button>
+                            {item.status === 'active' ? <Button variant="outline" size="sm" onClick={() => setEditDraft(item)} aria-label={`Edit draf ${item.noResit}`}><Pencil className="mr-1 h-4 w-4" />Edit</Button> : <span className="text-xs text-muted-foreground">Pulihkan untuk edit</span>}</div></TableCell>
                         </TableRow>
                       ))
                     )}
